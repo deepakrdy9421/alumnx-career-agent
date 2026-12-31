@@ -26,5 +26,5 @@ def _serve(app) -> int:
 GEMINI, PORTAL = _serve(fakes.gemini), _serve(fakes.portal.streamable_http_app())
 os.environ.update(
     GEMINI_API_KEY="test", RETRY_SECONDS="0", GEMINI_BASE_URL=f"http://127.0.0.1:{GEMINI}", KB_URL=f"http://127.0.0.1:{GEMINI}/kb",
-    ALUMNX_MCP_URL=f"http://127.0.0.1:{PORTAL}/mcp", DASHBOARD_PASSWORD="test-pass", MESSAGES_PER_MINUTE="1000",
+    ALUMNX_MCP_URL=f"http://127.0.0.1:{PORTAL}/mcp", MESSAGES_PER_MINUTE="1000",
     DATABASE_URL=f"sqlite:///{tempfile.mkdtemp()}/test.db", NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost")

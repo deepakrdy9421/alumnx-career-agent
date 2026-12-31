@@ -197,14 +197,12 @@ def test_other_people_cannot_read_or_rate_my_chat(client, user, chat):
 
 
 def test_dashboard_separates_human_and_ai(client, user, chat):
-    pw = {"X-Dashboard-Password": "test-pass"}
-    assert client.get("/api/analytics", headers={"X-Dashboard-Password": "no"}).status_code == 401
-    before = client.get("/api/analytics", headers=pw).json()
+    before = client.get("/api/analytics").json()
     mid = ask(client, user, chat, "This is wrong, what are the fees?")["agent"]["id"]
-    mid_state = client.get("/api/analytics", headers=pw).json()
+    mid_state = client.get("/api/analytics").json()
     assert mid_state["ai_sentiment"]["Not happy"] == before["ai_sentiment"]["Not happy"] + 1
     client.post(f"/api/messages/{mid}/feedback", headers=user, json={"value": "Happy"})
-    after = client.get("/api/analytics", headers=pw).json()
+    after = client.get("/api/analytics").json()
     assert after["human_feedback"]["Happy"] == before["human_feedback"]["Happy"] + 1
     assert after["ai_sentiment"] == before["ai_sentiment"]  # a rated reply leaves the AI estimate
 
@@ -278,3 +276,9 @@ def test_real_portal_layout():
    Apply: https://alumnx.com/jobs/7896e8d9"""
     j = jobs.parse_result(SimpleNamespace(structured_content=None, content=[SimpleNamespace(text=text)]))[0]
     assert (j["title"], j["company"], j["experience"], j["skills"]) == ("AI Automation Engineer", "DataBeat", "0-3 yrs", "Python, SQL")
+
+
+def test_open_dashboard_hides_contact_details(client, user, chat):
+    ask(client, user, chat, "Fees? Mail me at asha@example.com or +91 98765 43210")
+    text = client.get("/api/analytics").text
+    assert "Mail me" in text and "asha@example.com" not in text and "98765" not in text

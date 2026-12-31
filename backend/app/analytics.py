@@ -6,6 +6,7 @@ from sqlalchemy import select
 
 from .db import Conversation, Message, Session, Usage, now
 from .evaluator import SENTIMENTS
+from .resume import remove_contacts
 
 IST = timedelta(hours=5, minutes=30)
 
@@ -27,7 +28,7 @@ def dashboard(days: int) -> dict:
         if m.role == "user":
             last_question[m.conversation_id] = m.text
         elif m.ai_answered is False:
-            unanswered.append({"question": last_question.get(m.conversation_id, "")[:200], "topic": m.ai_topic, "at": m.created_at.isoformat() + "Z"})
+            unanswered.append({"question": remove_contacts(last_question.get(m.conversation_id, ""))[:200], "topic": m.ai_topic, "at": m.created_at.isoformat() + "Z"})
 
     stages: dict[str, dict] = {}
     per_day: dict[str, dict] = {}
@@ -61,7 +62,7 @@ def dashboard(days: int) -> dict:
         fb = Counter(m.feedback for m in ms if m.feedback)
         est = Counter(m.ai_sentiment for m in ms if not m.feedback and m.ai_sentiment)
         conversations.append({
-            "id": cid[:6], "title": convs[cid].title if cid in convs else "Chat", "questions": len(ms),
+            "id": cid[:6], "title": remove_contacts(convs[cid].title) if cid in convs else "Chat", "questions": len(ms),
             "last_at": ms[-1].created_at.isoformat() + "Z", **by_conv[cid],
             "human": {k: fb[k] for k in SENTIMENTS if fb[k]}, "ai": {k: est[k] for k in SENTIMENTS if est[k]},
         })

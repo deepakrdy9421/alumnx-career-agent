@@ -42,37 +42,26 @@ const Mix = ({ data }) => {
 };
 
 export default function Dashboard() {
-  const [password, setPassword] = useState(() => { try { return sessionStorage.getItem("dash") || ""; } catch { return ""; } });
-  const [draft, setDraft] = useState("");
   const [days, setDays] = useState(7);
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (!password) return;
     let live = true;
-    const load = () => analytics(days, password).then((d) => {
-      if (!live) return;
-      setData(d); setError(null);
-      try { sessionStorage.setItem("dash", password); } catch { /* ask again next time */ }
-    }).catch((e) => {
-      if (!live) return;
-      setError(e.message);
-      if (e.status === 401) { setPassword(""); setData(null); }
-    });
+    const load = () => analytics(days)
+      .then((d) => { if (live) { setData(d); setError(null); } })
+      .catch((e) => { if (live) setError(e.message); });
     load();
     const t = setInterval(load, 30000);
     return () => { live = false; clearInterval(t); };
-  }, [password, days]);
+  }, [days]);
 
   if (!data) return (
-    <form className="login" onSubmit={(e) => { e.preventDefault(); setError(null); setPassword(draft); }}>
+    <div className="login">
       <h1>Alumnx dashboard</h1>
-      <label>Password<input type="password" value={draft} onChange={(e) => setDraft(e.target.value)} autoFocus /></label>
-      {error && <p className="bad-text" role="alert">{error}</p>}
-      <button className="primary" disabled={!draft || (!!password && !error)}>{password && !error ? "Opening" : "Open dashboard"}</button>
+      {error ? <p className="bad-text" role="alert">{error}</p> : <p>Loading the numbers…</p>}
       <a href="/">Back to chat</a>
-    </form>
+    </div>
   );
 
   const t = data.totals;

@@ -238,20 +238,9 @@ def give_feedback(message_id: str, body: Feedback, v: Visitor = Depends(current_
 
 
 # ---------- dashboard ----------
-_failed_logins: list[float] = []
-
-
 @app.get("/api/analytics")
-def get_analytics(days: int = 7, x_dashboard_password: str = Header("")):
-    if not config.DASHBOARD_PASSWORD:
-        raise HTTPException(503, "Set DASHBOARD_PASSWORD on the server to open the dashboard.")
-    t = time.time()
-    _failed_logins[:] = [x for x in _failed_logins if t - x < 60]
-    if len(_failed_logins) >= 20:
-        raise HTTPException(429, "Too many wrong passwords. Please wait a minute.")
-    if not secrets.compare_digest(x_dashboard_password.encode(), config.DASHBOARD_PASSWORD.encode()):
-        _failed_logins.append(t)
-        raise HTTPException(401, "Wrong password.")
+def get_analytics(days: int = 7):
+    """Open to everyone, as Alumnx asked. analytics.py hides contact details in the text it returns."""
     return analytics.dashboard(max(1, min(days, 90)))
 
 

@@ -12,7 +12,5 @@ services:
         value: https://fde-talent-hunt-geminikeys.onrender.com
       - key: ALUMNX_MCP_URL
         sync: false
-      - key: DASHBOARD_PASSWORD
-        sync: false
       - key: DATABASE_URL
         sync: false

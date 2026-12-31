@@ -3,7 +3,7 @@
 A WhatsApp-style AI agent for Alumnx AI Labs. Visitors ask about programs, or upload a resume and get matching jobs from the Alumnx portal. The Alumnx team gets a dashboard of what people ask, how they feel and what it costs.
 
 - **Live app:** https://alumnx-career-agent.onrender.com
-- **Dashboard:** https://alumnx-career-agent.onrender.com/dashboard (the password was emailed to Alumnx))
+- **Dashboard:** https://alumnx-career-agent.onrender.com/dashboard (opens without a password)
 - **Video:** https://www.loom.com/share/a70e6f8638d94fb4b25c05e9a38d3f78
 
 ![Architecture](docs/architecture.png)
@@ -46,6 +46,7 @@ A WhatsApp-style AI agent for Alumnx AI Labs. Visitors ask about programs, or up
 - `post_job` is blocked: only the two search tools are on the allowed list.
 - Emails, phone numbers and links are removed from a resume before any model sees it. The file and its text are not saved, only a skills profile, which the user can delete.
 - Each visitor has a random private token. Only its hash is stored, and nobody can open another visitor's chat.
+- The dashboard is open for the evaluation. It hides emails, phone numbers and links in the questions it shows, and the chat tells visitors that questions appear there.
 - There is a message limit per minute and a spending limit per day.
 
 ## Run it on your computer
@@ -82,7 +83,7 @@ Five of the 31 questions have no answer in the document. The agent passes those 
 1. Create a free Postgres project on Neon and copy its connection string.
 2. Push this folder to a GitHub repository.
 3. On Render, choose New, then Blueprint, and select the repository. Render reads `render.yaml`.
-4. Paste the four values it asks for: `GEMINI_API_KEY`, `ALUMNX_MCP_URL`, `DASHBOARD_PASSWORD` and `DATABASE_URL`.
+4. Paste the three values it asks for: `GEMINI_API_KEY`, `ALUMNX_MCP_URL` and `DATABASE_URL`.
 5. Open `/api/health` on your live link. `meaning_search`, `gemini_key_set` and `jobs_link_set` should all be true.
 
 A free Render service sleeps after 15 minutes without visitors, and the next visit takes about a minute to load.

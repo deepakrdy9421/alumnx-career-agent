@@ -11,7 +11,6 @@ GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or os.getenv("GEMINI_FDE_TALENT_HU
 # The Talent Hunt key works only through the Alumnx server. Leave this empty for a normal Google key.
 GEMINI_BASE_URL = (os.getenv("GEMINI_BASE_URL") or "").strip() or None
 ALUMNX_MCP_URL = os.getenv("ALUMNX_MCP_URL", "")
-DASHBOARD_PASSWORD = os.getenv("DASHBOARD_PASSWORD", "")
 
 DATABASE_URL = os.getenv("DATABASE_URL") or f"sqlite:///{ROOT / 'local.db'}"
 if DATABASE_URL.startswith(("postgres://", "postgresql://")):

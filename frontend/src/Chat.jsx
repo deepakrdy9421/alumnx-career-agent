@@ -182,6 +182,7 @@ export default function Chat() {
           {resume
             ? <><b>Your skills profile</b><span className="muted">{resume.headline}</span><button className="text" onClick={forgetResume}>Remove it</button></>
             : <span className="muted">Attach a resume to get job matches. Only a skills profile is saved, never the file.</span>}
+          <span className="muted">Questions are shown on the <a href="/dashboard">dashboard</a>, so don't share private details.</span>
         </footer>
       </aside>
 

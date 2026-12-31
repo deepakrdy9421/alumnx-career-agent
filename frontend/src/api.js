@@ -32,8 +32,8 @@ export async function api(path, { method = "GET", json, form } = {}, retry = tru
   return read(res);
 }
 
-export async function analytics(days, password) {
-  return read(await fetch(`/api/analytics?days=${days}`, { headers: { "X-Dashboard-Password": password } }));
+export async function analytics(days) {
+  return read(await fetch(`/api/analytics?days=${days}`));
 }
 
 export const money = (v) => (v == null ? "–" : v === 0 ? "$0" : v < 0.00001 ? "<$0.00001" : v < 0.01 ? `$${v.toFixed(5)}` : `$${v.toFixed(3)}`);
