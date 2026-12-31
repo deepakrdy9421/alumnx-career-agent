@@ -80,7 +80,7 @@ async def generate(stage: str, contents, cfg: types.GenerateContentConfig, meter
         except errors.APIError as e:
             last = e
             log.warning("%s failed on %s with status %s", stage, name, e.code)
-            if e.code in (429, 500, 503, 504):
+            if e.code in (429, 500, 502, 503, 504):
                 continue
             break
         except LLMUnavailable:

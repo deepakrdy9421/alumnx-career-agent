@@ -8,6 +8,8 @@ services:
     envVars:
       - key: GEMINI_API_KEY
         sync: false
+      - key: GEMINI_BASE_URL
+        value: https://fde-talent-hunt-geminikeys.onrender.com
       - key: ALUMNX_MCP_URL
         sync: false
       - key: DASHBOARD_PASSWORD

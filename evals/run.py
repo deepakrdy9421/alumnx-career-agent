@@ -34,7 +34,7 @@ async def main():
         cost += spent
         rows.append({"question": item["q"], "passed": ok, "answer": text, "cost_usd": spent})
         print("PASS" if ok else "FAIL", item["q"], "" if ok else f"\n     {text}")
-        await asyncio.sleep(4)  # stay inside free-tier rate limits
+        await asyncio.sleep(8)  # stay under 30 requests a minute
     (HERE / "results.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False), "utf-8")
     print(f"\n{sum(r['passed'] for r in rows)} of {len(rows)} passed. Total cost ${cost:.4f}. Answers saved in evals/results.json.")
     print("The checks look for key facts only, so read the answers too.")

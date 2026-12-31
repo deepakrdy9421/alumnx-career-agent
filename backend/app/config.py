@@ -7,8 +7,9 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_BASE_URL = os.getenv("GEMINI_BASE_URL") or None  # only used by the tests
+GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or os.getenv("GEMINI_FDE_TALENT_HUNT_KEY") or "").strip()
+# The Talent Hunt key works only through the Alumnx server. Leave this empty for a normal Google key.
+GEMINI_BASE_URL = (os.getenv("GEMINI_BASE_URL") or "").strip() or None
 ALUMNX_MCP_URL = os.getenv("ALUMNX_MCP_URL", "")
 DASHBOARD_PASSWORD = os.getenv("DASHBOARD_PASSWORD", "")
 

@@ -42,6 +42,7 @@ A WhatsApp-style AI agent for Alumnx AI Labs. Visitors ask about programs, or up
 - Every model call is saved with its step, tokens and cost. Totals are shown per question, per conversation and on the dashboard. Prices are in `backend/app/llm.py`.
 - When the free tier is used, the cost shown is what the same tokens would cost on the paid tier.
 - Keys and the MCP link are environment variables. They never reach the browser or the logs.
+- The Talent Hunt key goes through an Alumnx server that logs requests, so test with a made-up resume.
 - `post_job` is blocked: only the two search tools are on the allowed list.
 - Emails, phone numbers and links are removed from a resume before any model sees it. The file and its text are not saved, only a skills profile, which the user can delete.
 - Each visitor has a random private token. Only its hash is stored, and nobody can open another visitor's chat.
