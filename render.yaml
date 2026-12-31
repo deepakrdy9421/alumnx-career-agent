@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: alumnx-career-agent
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ALUMNX_MCP_URL
+        sync: false
+      - key: DASHBOARD_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false
