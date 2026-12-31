@@ -258,7 +258,8 @@ def get_analytics(days: int = 7, x_dashboard_password: str = Header("")):
 @app.get("/api/health")
 def health():
     return {"ok": True, "knowledge_base_sections": len(kb.chunks), "meaning_search": kb.vectors is not None,
-            "gemini_key_set": bool(config.GEMINI_API_KEY), "jobs_link_set": bool(config.ALUMNX_MCP_URL)}
+            "gemini_key_set": bool(config.GEMINI_API_KEY), "jobs_link_set": bool(config.ALUMNX_MCP_URL),
+            "chats_saved_permanently": engine.dialect.name == "postgresql"}
 
 
 # ---------- web app ----------
