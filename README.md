@@ -4,7 +4,7 @@ A WhatsApp-style AI agent for Alumnx AI Labs. Visitors ask about programs, or up
 
 - **Live app:** https://alumnx-career-agent.onrender.com
 - **Dashboard:** https://alumnx-career-agent.onrender.com/dashboard (the password was emailed to Alumnx))
-- **Video:** add your link here
+- **Video:** https://www.loom.com/share/a70e6f8638d94fb4b25c05e9a38d3f78
 
 ![Architecture](docs/architecture.png)
 
