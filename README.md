@@ -2,8 +2,8 @@
 
 A WhatsApp-style AI agent for Alumnx AI Labs. Visitors ask about programs, or upload a resume and get matching jobs from the Alumnx portal. The Alumnx team gets a dashboard of what people ask, how they feel and what it costs.
 
-- **Live app:** add your link here
-- **Dashboard:** the same link with `/dashboard` (the password is in the submission form)
+- **Live app:** https://alumnx-career-agent.onrender.com
+- **Dashboard:** https://alumnx-career-agent.onrender.com/dashboard (the password was emailed to Alumnx))
 - **Video:** add your link here
 
 ![Architecture](docs/architecture.png)
